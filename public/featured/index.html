@@ -511,8 +511,16 @@
         fetch('featured.json', { cache: 'no-cache' })
             .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
             .then(function (d) {
-                FEATURED = d.featured || [];
+                // featured.json 的结构：每个分类对象里自带本栏的 featured 数组。
+                // 这里摊平成一份带 cats 的列表，下面的筛选 / 深链逻辑保持原样。
                 CATS = d.categories || [];
+                FEATURED = [];
+                CATS.forEach(function (c) {
+                    (c.featured || []).forEach(function (f) {
+                        f.cats = [c.id];
+                        FEATURED.push(f);
+                    });
+                });
                 CAT = CATS.length ? CATS[0].id : null;
                 renderTabs();
                 renderIndex();

@@ -1,18 +1,32 @@
 {
   "series": [
     {
+      "name": "青简漫谈",
+      "icon": "📜",
+      "count": 1,
+      "lastIssue": "2026-11",
+      "lastTitle": "“大历史观”与《万历十五年》"
+    },
+    {
+      "name": "铁道漫谈",
+      "icon": "🚆",
+      "count": 3,
+      "lastIssue": "2026-11",
+      "lastTitle": "列车车次的编排"
+    },
+    {
       "name": "保卫辩证法",
       "icon": "⚖️",
-      "count": 2,
-      "lastIssue": "2026-10",
-      "lastTitle": "论螃蟹效应"
+      "count": 3,
+      "lastIssue": "2026-11",
+      "lastTitle": "爱情与自由——《牛虻》与《修道院纪事》"
     },
     {
       "name": "呓林",
       "icon": "🌳",
-      "count": 4,
-      "lastIssue": "2026-10",
-      "lastTitle": "不能粘贴的人生"
+      "count": 5,
+      "lastIssue": "2026-11",
+      "lastTitle": "地毯上的“信仰”"
     },
     {
       "name": "尖塔小课堂",
@@ -31,18 +45,18 @@
     {
       "name": "煦言",
       "icon": "💬",
-      "count": 6,
-      "lastIssue": "2024-06",
-      "lastTitle": "炉石中的无敌赌狗"
+      "count": 8,
+      "lastIssue": "2026-11",
+      "lastTitle": "棋语（新）"
     },
     {
       "name": "篝火夜话",
       "icon": "🔥",
-      "count": 9,
-      "lastIssue": "2026-10",
-      "lastTitle": "一半是我，一半是我"
+      "count": 10,
+      "lastIssue": "2026-11",
+      "lastTitle": "精神胜利法是人类温柔的自救"
     },
-        {
+    {
       "name": "舌尖上的MC",
       "icon": "🍜",
       "count": 4,
