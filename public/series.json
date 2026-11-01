@@ -1,11 +1,18 @@
 {
   "series": [
     {
-      "name": "青简漫谈",
-      "icon": "📜",
+      "name": "讨论",
+      "icon": "💭",
       "count": 2,
       "lastIssue": "2026-11",
-      "lastTitle": "爱情与自由——《牛虻》与《修道院纪事》"
+      "lastTitle": "佩德罗·巴拉莫"
+    },
+    {
+      "name": "青简漫谈",
+      "icon": "📜",
+      "count": 1,
+      "lastIssue": "2026-11",
+      "lastTitle": "“大历史观”与《万历十五年》"
     },
     {
       "name": "铁道漫谈",
