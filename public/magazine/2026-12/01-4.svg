@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1440" width="1240" height="1440" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif">
+  <title>Transformer 细节图：编码器块与自注意力计算过程</title>
+  <rect x="0" y="0" width="1240" height="1440" fill="#ffffff"/>
+  <text x="60" y="50" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="24" font-weight="700" fill="#0f172a" text-anchor="start">Transformer 细节图：一个编码器块与自注意力的计算过程</text>
+  <text x="62" y="80" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="13" fill="#475569" text-anchor="start">把「多头自注意力」这一个框，拆成 Q/K/V 投影 → 得分 → 缩放 → softmax → 加权求和 五步来看</text>
+  <rect x="62.0" y="96" width="80.0" height="22" rx="11" fill="#1d4ed8"/>
+  <text x="102.0" y="111" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">编码器块</text>
+  <rect x="154.0" y="96" width="91.5" height="22" rx="11" fill="#7c3aed"/>
+  <text x="199.75" y="111" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">注意力计算</text>
+  <rect x="257.5" y="96" width="103.7" height="22" rx="11" fill="#475569"/>
+  <text x="309.345" y="111" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">残差 + 归一化</text>
+  <rect x="373.2" y="96" width="80.0" height="22" rx="11" fill="#15803d"/>
+  <text x="413.19" y="111" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">前馈网络</text>
+  <rect x="465.2" y="96" width="83.6" height="22" rx="11" fill="#0f766e"/>
+  <text x="506.97249999999997" y="111" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">形状 n × d</text>
+  <text x="248" y="143" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="13.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">一个编码器块（Block）内部数据流</text>
+  <text x="820" y="143" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="13.5" font-weight="700" fill="#7c3aed" text-anchor="middle">注意力内部五步（把 ① 摊开看）</text>
+  <rect x="70" y="156" width="356" height="590" rx="12" fill="none" stroke="#1d4ed8" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <rect x="460" y="156" width="720" height="590" rx="12" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <rect x="108" y="172" width="290" height="56" rx="8" fill="#ffffff" stroke="#9dbcf7" stroke-width="1.4"/>
+  <text x="253" y="196" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">输入 X（n 个词的表示）</text>
+  <text x="253" y="214" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">矩阵 n × d_model，每行是一个词的向量</text>
+  <line x1="253.00" y1="228.00" x2="253.00" y2="250.00" stroke="#334155" stroke-width="1.8"/><path d="M253.00,250.00 L249.53,242.24 L256.47,242.24 Z" fill="#334155" stroke="none"/>
+  <rect x="108" y="250" width="290" height="76" rx="8" fill="#f2ecff" stroke="#c9b8fb" stroke-width="1.4"/>
+  <text x="253" y="270" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12" font-weight="700" fill="#7c3aed" text-anchor="middle">三组线性投影（参数互不共享）</text>
+  <rect x="110" y="284" width="88" height="30" rx="6" fill="#ffffff" stroke="#c9b8fb" stroke-width="1.1"/>
+    <g transform="translate(129.20,304.00) scale(1.0000)"><text x="0.00" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="11" font-style="italic" fill="#0f172a">Q</text><text x="10.42" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="11" fill="#0f172a">=</text><text x="19.08" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="11" font-style="italic" fill="#0f172a">X</text><text x="25.79" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="10.5" font-style="italic" fill="#0f172a">W</text><text x="35.20" y="-5.25" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="7.5" font-style="italic" fill="#0f172a">Q</text></g>
+  <rect x="209" y="284" width="88" height="30" rx="6" fill="#ffffff" stroke="#c9b8fb" stroke-width="1.1"/>
+    <g transform="translate(228.61,304.00) scale(1.0000)"><text x="0.00" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="11" font-style="italic" fill="#0f172a">K</text><text x="9.87" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="11" fill="#0f172a">=</text><text x="18.53" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="11" font-style="italic" fill="#0f172a">X</text><text x="25.24" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="10.5" font-style="italic" fill="#0f172a">W</text><text x="34.66" y="-5.25" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="7.5" font-style="italic" fill="#0f172a">K</text></g>
+  <rect x="308" y="284" width="88" height="30" rx="6" fill="#ffffff" stroke="#c9b8fb" stroke-width="1.1"/>
+    <g transform="translate(328.11,304.00) scale(1.0000)"><text x="0.00" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="11" font-style="italic" fill="#0f172a">V</text><text x="9.21" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="11" fill="#0f172a">=</text><text x="17.87" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="11" font-style="italic" fill="#0f172a">X</text><text x="24.58" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="10.5" font-style="italic" fill="#0f172a">W</text><text x="34.00" y="-5.25" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="7.5" font-style="italic" fill="#0f172a">V</text></g>
+  <line x1="253.00" y1="326.00" x2="253.00" y2="348.00" stroke="#334155" stroke-width="1.8"/><path d="M253.00,348.00 L249.53,340.24 L256.47,340.24 Z" fill="#334155" stroke="none"/>
+  <rect x="108" y="348" width="290" height="78" rx="8" fill="#f2ecff" stroke="#c9b8fb" stroke-width="1.4"/>
+  <text x="253" y="370" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12.5" font-weight="700" fill="#7c3aed" text-anchor="middle">缩放点积自注意力</text>
+  <text x="253" y="390" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">每个词与全句所有词算相关度 → 加权汇总</text>
+  <text x="253" y="406" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.5" fill="#7c3aed" text-anchor="middle">展开见右侧 ①–⑤</text>
+  <circle cx="388" cy="362" r="11" fill="#7c3aed"/><text x="388" y="366.6" font-family="'Segoe UI',sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <line x1="253.00" y1="426.00" x2="253.00" y2="448.00" stroke="#334155" stroke-width="1.8"/><path d="M253.00,448.00 L249.53,440.24 L256.47,440.24 Z" fill="#334155" stroke="none"/>
+  <rect x="108" y="448" width="290" height="34" rx="8" fill="#f4f6f9" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="253" y="469" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">残差连接 + 层归一化  Add &amp; Norm</text>
+  <line x1="253.00" y1="482.00" x2="253.00" y2="504.00" stroke="#334155" stroke-width="1.8"/><path d="M253.00,504.00 L249.53,496.24 L256.47,496.24 Z" fill="#334155" stroke="none"/>
+  <rect x="108" y="504" width="290" height="74" rx="8" fill="#e9f9ef" stroke="#a5e0bc" stroke-width="1.4"/>
+  <text x="253" y="526" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12.5" font-weight="700" fill="#15803d" text-anchor="middle">前馈网络  Position-wise FFN</text>
+  <text x="253" y="546" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">逐位置两层全连接 + ReLU</text>
+  <text x="253" y="562" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">d_model → d_ff (2048) → d_model</text>
+  <line x1="253.00" y1="578.00" x2="253.00" y2="600.00" stroke="#334155" stroke-width="1.8"/><path d="M253.00,600.00 L249.53,592.24 L256.47,592.24 Z" fill="#334155" stroke="none"/>
+  <rect x="108" y="600" width="290" height="34" rx="8" fill="#f4f6f9" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="253" y="621" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" font-weight="700" fill="#475569" text-anchor="middle">残差连接 + 层归一化  Add &amp; Norm</text>
+  <line x1="253.00" y1="634.00" x2="253.00" y2="656.00" stroke="#334155" stroke-width="1.8"/><path d="M253.00,656.00 L249.53,648.24 L256.47,648.24 Z" fill="#334155" stroke="none"/>
+  <rect x="108" y="656" width="290" height="60" rx="8" fill="#ffffff" stroke="#9dbcf7" stroke-width="1.4"/>
+  <text x="253" y="678" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">输出（送入下一层）</text>
+  <text x="253" y="696" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.5" fill="#475569" text-anchor="middle">仍是 n × d_model；N = 6 层串联</text>
+  <path d="M108.00,372.00 L86.00,372.00 L86.00,465.00 L108.00,465.00" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M108.00,465.00 L101.61,467.85 L101.61,462.15 Z" fill="#94a3b8" stroke="none"/>
+  <path d="M108.00,540.00 L86.00,540.00 L86.00,617.00 L108.00,617.00" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M108.00,617.00 L101.61,619.85 L101.61,614.15 Z" fill="#94a3b8" stroke="none"/>
+  <text x="82" y="500" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="9.5" fill="#94a3b8" text-anchor="end">残差</text>
+  <path d="M398.00,372.00 L440.00,372.00 L440.00,222.00 L520.00,222.00" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="6 4"/><path d="M520.00,222.00 L513.61,224.85 L513.61,219.15 Z" fill="#7c3aed" stroke="none"/>
+  <text x="446" y="240" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="start">①</text>
+  <rect x="520" y="196" width="600" height="104" rx="9" fill="#ffffff" stroke="#c9b8fb" stroke-width="1.3"/>
+  <circle cx="538" cy="212" r="10" fill="#7c3aed"/><text x="538" y="216.6" font-family="'Segoe UI',sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+  <text x="558" y="217" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12.5" font-weight="700" fill="#7c3aed" text-anchor="start">得分矩阵  S = Q Kᵀ</text>
+  <text x="540" y="240" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11" fill="#475569" text-anchor="start">s_ij = q_i · k_j：第 i 行第 j 列 = 词 i 与词 j 的点积相似度</text>
+  <text x="540" y="259" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11" fill="#0f172a" text-anchor="start">形状：(n × d_k) · (d_k × n) → (n × n)</text>
+  <text x="540" y="278" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.5" fill="#64748b" text-anchor="start">n × n 就是「每个词 × 每个词」的相关度表</text>
+  <line x1="820.00" y1="300.00" x2="820.00" y2="322.00" stroke="#334155" stroke-width="1.8"/><path d="M820.00,322.00 L816.53,314.24 L823.47,314.24 Z" fill="#334155" stroke="none"/>
+  <rect x="520" y="322" width="600" height="76" rx="9" fill="#ffffff" stroke="#c9b8fb" stroke-width="1.3"/>
+  <circle cx="538" cy="338" r="10" fill="#7c3aed"/><text x="538" y="342.6" font-family="'Segoe UI',sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  <text x="558" y="343" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12.5" font-weight="700" fill="#7c3aed" text-anchor="start">缩放  S′ = S / √d_k</text>
+  <text x="540" y="366" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11" fill="#475569" text-anchor="start">d_k 越大点积方差越大 → softmax 饱和、梯度趋 0</text>
+  <text x="540" y="385" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.5" fill="#64748b" text-anchor="start">除以 √d_k 把方差拉回 1，分布保持「软」</text>
+  <line x1="820.00" y1="398.00" x2="820.00" y2="420.00" stroke="#334155" stroke-width="1.8"/><path d="M820.00,420.00 L816.53,412.24 L823.47,412.24 Z" fill="#334155" stroke="none"/>
+  <rect x="520" y="420" width="600" height="76" rx="9" fill="#ffffff" stroke="#c9b8fb" stroke-width="1.3"/>
+  <circle cx="538" cy="436" r="10" fill="#7c3aed"/><text x="538" y="440.6" font-family="'Segoe UI',sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+  <text x="558" y="441" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12.5" font-weight="700" fill="#7c3aed" text-anchor="start">掩码（只有解码器需要）</text>
+  <text x="540" y="464" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11" fill="#475569" text-anchor="start">把「未来位置」得分置 −∞，softmax 后权重恰为 0</text>
+  <text x="540" y="483" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.5" fill="#64748b" text-anchor="start">编码器双向看全句 → 跳过此步，本图不掩码</text>
+  <line x1="820.00" y1="496.00" x2="820.00" y2="518.00" stroke="#334155" stroke-width="1.8"/><path d="M820.00,518.00 L816.53,510.24 L823.47,510.24 Z" fill="#334155" stroke="none"/>
+  <rect x="520" y="518" width="600" height="88" rx="9" fill="#ffffff" stroke="#c9b8fb" stroke-width="1.3"/>
+  <circle cx="538" cy="534" r="10" fill="#7c3aed"/><text x="538" y="538.6" font-family="'Segoe UI',sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="558" y="539" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12.5" font-weight="700" fill="#7c3aed" text-anchor="start">逐行 softmax → 注意力权重 A</text>
+  <text x="540" y="562" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11" fill="#0f172a" text-anchor="start">a_ij = exp(s′_ij) / Σ_k exp(s′_ik)</text>
+  <text x="540" y="581" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11" fill="#475569" text-anchor="start">每行相加 = 1：词 i 把 100% 注意力分给全句各词</text>
+  <text x="540" y="600" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.5" fill="#64748b" text-anchor="start">权重即「词 i 该看谁、看多少」</text>
+  <line x1="820.00" y1="606.00" x2="820.00" y2="628.00" stroke="#334155" stroke-width="1.8"/><path d="M820.00,628.00 L816.53,620.24 L823.47,620.24 Z" fill="#334155" stroke="none"/>
+  <rect x="520" y="628" width="600" height="104" rx="9" fill="#ffffff" stroke="#c9b8fb" stroke-width="1.3"/>
+  <circle cx="538" cy="644" r="10" fill="#7c3aed"/><text x="538" y="648.6" font-family="'Segoe UI',sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+  <text x="558" y="649" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12.5" font-weight="700" fill="#7c3aed" text-anchor="start">加权求和  head = A V</text>
+  <text x="540" y="672" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11" fill="#0f172a" text-anchor="start">A (n × n) · V (n × d_v) → n × d_v</text>
+  <text x="540" y="691" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11" fill="#475569" text-anchor="start">词 i 的新向量 = 全句 V 的加权平均（权重 = A 第 i 行）</text>
+  <text x="540" y="710" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.5" fill="#64748b" text-anchor="start">多头：h 组并行后拼接，再乘 W^O 投影回 d_model</text>
+  <rect x="70" y="780" width="1110" height="240" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="94" y="812" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12.5" font-weight="700" fill="#334155" text-anchor="start">数值实例：4 个词「我 爱 学 习」，d_k = 4；左为缩放后的得分 S′，右为 softmax 后的权重 A</text>
+  <text x="294" y="840" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11" fill="#64748b" text-anchor="middle">S′：缩放后的得分（越大越相关）</text>
+  <text x="219.0" y="858" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#475569" text-anchor="middle">我</text>
+  <text x="269.0" y="858" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#475569" text-anchor="middle">爱</text>
+  <text x="319.0" y="858" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#475569" text-anchor="middle">学</text>
+  <text x="369.0" y="858" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#475569" text-anchor="middle">习</text>
+  <text x="184" y="887.2" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#475569" text-anchor="end">我</text>
+  <rect x="194.0" y="866" width="50" height="34" fill="#8f5ae2" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="219.0" y="887.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#ffffff" text-anchor="middle">3.0</text>
+  <rect x="244.0" y="866" width="50" height="34" fill="#d4bff6" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="269.0" y="887.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">1.0</text>
+  <rect x="294.0" y="866" width="50" height="34" fill="#e5d8fa" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="319.0" y="887.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">0.5</text>
+  <rect x="344.0" y="866" width="50" height="34" fill="#efe7fd" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="369.0" y="887.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">0.2</text>
+  <text x="184" y="921.2" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#475569" text-anchor="end">爱</text>
+  <rect x="194.0" y="900" width="50" height="34" fill="#cdb5f4" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="219.0" y="921.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">1.2</text>
+  <rect x="244.0" y="900" width="50" height="34" fill="#8246df" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="269.0" y="921.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#ffffff" text-anchor="middle">3.4</text>
+  <rect x="294.0" y="900" width="50" height="34" fill="#b897ee" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="319.0" y="921.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">1.8</text>
+  <rect x="344.0" y="900" width="50" height="34" fill="#e1d3f9" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="369.0" y="921.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">0.6</text>
+  <text x="184" y="955.2" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#475569" text-anchor="end">学</text>
+  <rect x="194.0" y="934" width="50" height="34" fill="#e8ddfb" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="219.0" y="955.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">0.4</text>
+  <rect x="244.0" y="934" width="50" height="34" fill="#c3a6f1" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="269.0" y="955.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">1.5</text>
+  <rect x="294.0" y="934" width="50" height="34" fill="#7b3cdd" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="319.0" y="955.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#ffffff" text-anchor="middle">3.6</text>
+  <rect x="344.0" y="934" width="50" height="34" fill="#d0baf5" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="369.0" y="955.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">1.1</text>
+  <text x="184" y="989.2" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#475569" text-anchor="end">习</text>
+  <rect x="194.0" y="968" width="50" height="34" fill="#ece2fc" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="219.0" y="989.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">0.3</text>
+  <rect x="244.0" y="968" width="50" height="34" fill="#dbc9f7" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="269.0" y="989.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">0.8</text>
+  <rect x="294.0" y="968" width="50" height="34" fill="#c6abf2" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="319.0" y="989.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">1.4</text>
+  <rect x="344.0" y="968" width="50" height="34" fill="#7432db" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="369.0" y="989.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#ffffff" text-anchor="middle">3.8</text>
+  <text x="636" y="840" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11" fill="#64748b" text-anchor="middle">A：softmax 后的权重（每行和为 1）</text>
+  <text x="561.0" y="858" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#475569" text-anchor="middle">我</text>
+  <text x="611.0" y="858" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#475569" text-anchor="middle">爱</text>
+  <text x="661.0" y="858" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#475569" text-anchor="middle">学</text>
+  <text x="711.0" y="858" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#475569" text-anchor="middle">习</text>
+  <text x="526" y="887.2" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#475569" text-anchor="end">我</text>
+  <rect x="536.0" y="866" width="50" height="34" fill="#7f42de" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="561.0" y="887.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#ffffff" text-anchor="middle">0.78</text>
+  <rect x="586.0" y="866" width="50" height="34" fill="#e6d9fb" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="611.0" y="887.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">0.11</text>
+  <rect x="636.0" y="866" width="50" height="34" fill="#ece3fc" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="661.0" y="887.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">0.06</text>
+  <rect x="686.0" y="866" width="50" height="34" fill="#efe6fd" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="711.0" y="887.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">0.05</text>
+  <rect x="740.0" y="866" width="56" height="34" fill="#ede9fe" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="768" y="887.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" font-weight="700" fill="#7c3aed" text-anchor="middle">1.00</text>
+  <text x="526" y="921.2" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#475569" text-anchor="end">爱</text>
+  <rect x="536.0" y="900" width="50" height="34" fill="#eadffc" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="561.0" y="921.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">0.08</text>
+  <rect x="586.0" y="900" width="50" height="34" fill="#874ee0" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="611.0" y="921.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#ffffff" text-anchor="middle">0.73</text>
+  <rect x="636.0" y="900" width="50" height="34" fill="#e0d0f9" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="661.0" y="921.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">0.15</text>
+  <rect x="686.0" y="900" width="50" height="34" fill="#efe7fd" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="711.0" y="921.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">0.04</text>
+  <rect x="740.0" y="900" width="56" height="34" fill="#ede9fe" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="768" y="921.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" font-weight="700" fill="#7c3aed" text-anchor="middle">1.00</text>
+  <text x="526" y="955.2" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#475569" text-anchor="end">学</text>
+  <rect x="536.0" y="934" width="50" height="34" fill="#f1eafe" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="561.0" y="955.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">0.03</text>
+  <rect x="586.0" y="934" width="50" height="34" fill="#e7dbfb" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="611.0" y="955.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">0.10</text>
+  <rect x="636.0" y="934" width="50" height="34" fill="#7c3edd" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="661.0" y="955.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#ffffff" text-anchor="middle">0.80</text>
+  <rect x="686.0" y="934" width="50" height="34" fill="#ece2fc" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="711.0" y="955.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">0.07</text>
+  <rect x="740.0" y="934" width="56" height="34" fill="#ede9fe" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="768" y="955.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" font-weight="700" fill="#7c3aed" text-anchor="middle">1.00</text>
+  <text x="526" y="989.2" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12" fill="#475569" text-anchor="end">习</text>
+  <rect x="536.0" y="968" width="50" height="34" fill="#f2ebfe" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="561.0" y="989.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">0.03</text>
+  <rect x="586.0" y="968" width="50" height="34" fill="#f0e8fd" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="611.0" y="989.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">0.04</text>
+  <rect x="636.0" y="968" width="50" height="34" fill="#eae0fc" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="661.0" y="989.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#0f172a" text-anchor="middle">0.08</text>
+  <rect x="686.0" y="968" width="50" height="34" fill="#7432db" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="711.0" y="989.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#ffffff" text-anchor="middle">0.85</text>
+  <rect x="740.0" y="968" width="56" height="34" fill="#ede9fe" stroke="#ffffff" stroke-width="1.4"/>
+  <text x="768" y="989.4" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" font-weight="700" fill="#7c3aed" text-anchor="middle">1.00</text>
+  <text x="768" y="858" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="12" font-weight="700" fill="#7c3aed" text-anchor="middle">Σ</text>
+  <text x="112" y="934" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10" fill="#64748b" text-anchor="middle">当前词 i（行）</text>
+  <text x="812" y="886" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.6" fill="#475569" text-anchor="start">· 第 i 行 = 词 i 的注意力分配，权重和恒为 1。</text>
+  <text x="812" y="910" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.6" fill="#475569" text-anchor="start">· 本行最大值常落在自己身上（对角线偏亮）。</text>
+  <text x="812" y="934" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.6" fill="#475569" text-anchor="start">· 偏离对角线越远，越说明该词要引用别处信息。</text>
+  <text x="812" y="958" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.6" fill="#475569" text-anchor="start">· 输出：A 第 i 行与 V 加权平均 → 词 i 的新向量。</text>
+  <text x="812" y="982" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.6" fill="#64748b" text-anchor="start">· 不做 √d_k 缩放时得分到 10 量级，softmax 近似 one-hot。</text>
+  <rect x="60" y="1050" width="540" height="176" rx="10" fill="#ffffff" stroke="#c9b8fb" stroke-width="1.4"/>
+  <text x="84" y="1080" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="13" font-weight="700" fill="#7c3aed" text-anchor="start">① 线性投影：同一输入，三种角色</text>
+  <text x="84" y="1100" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#475569" text-anchor="start">X 分别乘三套权重，得到 Q（查询）、K（键）、V（值）</text>
+    <g transform="translate(226.88,1146.00) scale(1.0000)"><text x="0.00" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="16" font-style="italic" fill="#0f172a">Q</text><text x="16.52" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="16" fill="#0f172a">=</text><text x="30.48" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="16" font-style="italic" fill="#0f172a">X</text><text x="40.24" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="15" font-style="italic" fill="#0f172a">W</text><text x="53.39" y="-7.50" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="10.5" font-style="italic" fill="#0f172a">Q</text><text x="75.33" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="16" font-style="italic" fill="#0f172a">K</text><text x="91.05" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="16" fill="#0f172a">=</text><text x="105.01" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="16" font-style="italic" fill="#0f172a">X</text><text x="114.77" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="15" font-style="italic" fill="#0f172a">W</text><text x="127.92" y="-7.50" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="10.5" font-style="italic" fill="#0f172a">K</text><text x="149.49" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="16" font-style="italic" fill="#0f172a">V</text><text x="164.25" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="16" fill="#0f172a">=</text><text x="178.21" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="16" font-style="italic" fill="#0f172a">X</text><text x="187.97" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="15" font-style="italic" fill="#0f172a">W</text><text x="201.12" y="-7.50" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="10.5" font-style="italic" fill="#0f172a">V</text></g>
+  <text x="84" y="1184" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.6" fill="#64748b" text-anchor="start">X：n × d_model；W^Q、W^K、W^V：d_model × d_k（h 个头，d_k = d_model / h）。</text>
+  <text x="84" y="1206" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.6" fill="#64748b" text-anchor="start">Q「我要找什么」／K「我能被什么匹配」／V「我实际提供的内容」。</text>
+  <rect x="640" y="1050" width="540" height="176" rx="10" fill="#ffffff" stroke="#c9b8fb" stroke-width="1.4"/>
+  <text x="664" y="1080" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="13" font-weight="700" fill="#7c3aed" text-anchor="start">② 得分与缩放：词与词的相似度</text>
+  <text x="664" y="1100" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#475569" text-anchor="start">QKᵀ 得到 n × n 得分表，再除以 √d_k 压住数值</text>
+    <g transform="translate(781.66,1146.00) scale(1.0000)"><text x="0.00" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="17" font-style="italic" fill="#0f172a">S</text><text x="13.50" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="17" fill="#0f172a">=</text><text x="32.22" y="-10.10" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="16" font-style="italic" fill="#0f172a">Q</text><text x="44.94" y="-10.10" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="16" font-style="italic" fill="#0f172a">K</text><text x="56.36" y="-18.10" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="10.5" fill="#0f172a">T</text><line x1="29.42" y1="-5.10" x2="64.27" y2="-5.10" stroke="#0f172a" stroke-width="1.5"/><path d="M37.05,7.76 L39.61,12.56 L42.81,-4.40 H56.97" fill="none" stroke="#0f172a" stroke-width="1.4" stroke-linejoin="miter"/><text x="43.45" y="8.40" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="16" font-style="italic" fill="#0f172a">d</text><text x="51.75" y="12.24" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="10" font-style="italic" fill="#0f172a">k</text></g>
+  <text x="664" y="1184" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.6" fill="#64748b" text-anchor="start">s_ij = q_i · k_j：词 i 的查询与词 j 的键做点积，越大越相关。</text>
+  <text x="664" y="1206" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.6" fill="#64748b" text-anchor="start">点积方差随 d_k 线性增长，不缩放会让 softmax 饱和、梯度消失。</text>
+  <rect x="60" y="1228" width="540" height="196" rx="10" fill="#ffffff" stroke="#c9b8fb" stroke-width="1.4"/>
+  <text x="84" y="1258" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="13" font-weight="700" fill="#7c3aed" text-anchor="start">③ 逐行 softmax：把得分变成权重</text>
+  <text x="84" y="1278" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#475569" text-anchor="start">沿「列方向」对每一行做归一化，得到概率分布</text>
+    <g transform="translate(280.03,1320.00) scale(1.0000)"><text x="0.00" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="15" font-style="italic" fill="#0f172a">a</text><text x="7.80" y="3.60" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="9.5" font-style="italic" fill="#0f172a">ij</text><text x="17.52" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="16" fill="#0f172a">=</text><text x="46.20" y="-13.30" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="13" fill="#0f172a">exp</text><path d="M69.30,-23.70 C66.39,-19.85 66.39,-12.73 69.30,-8.88" fill="none" stroke="#0f172a" stroke-width="1.4"/><path d="M80.84,-23.70 C83.75,-19.85 83.75,-12.73 80.84,-8.88" fill="none" stroke="#0f172a" stroke-width="1.4"/><text x="69.95" y="-13.30" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="14" font-style="italic" fill="#0f172a">s</text><text x="75.71" y="-9.94" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="9" font-style="italic" fill="#0f172a">ij</text><line x1="32.88" y1="-4.80" x2="97.53" y2="-4.80" stroke="#0f172a" stroke-width="1.5"/><text x="43.43" y="21.20" text-anchor="middle" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="15" fill="#0f172a">&#8721;</text><text x="41.33" y="5.90" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="8.4" font-style="italic" fill="#0f172a">n</text><text x="36.88" y="34.10" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="8.4" fill="#0f172a">k=1</text><text x="55.69" y="21.20" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="13" fill="#0f172a">exp</text><path d="M78.39,10.80 C75.48,14.65 75.48,21.77 78.39,25.62" fill="none" stroke="#0f172a" stroke-width="1.4"/><path d="M91.15,10.80 C94.06,14.65 94.06,21.77 91.15,25.62" fill="none" stroke="#0f172a" stroke-width="1.4"/><text x="79.04" y="21.20" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="14" font-style="italic" fill="#0f172a">s</text><text x="84.80" y="24.56" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="9" font-style="italic" fill="#0f172a">ik</text></g>
+  <text x="84" y="1378" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.6" fill="#64748b" text-anchor="start">每一行相加为 1：注意力是「分配比例」，不是任意分值。</text>
+  <text x="84" y="1402" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.2" fill="#475569" text-anchor="start">实现时先减去该行最大值得以防 exp 溢出，结果不变。</text>
+  <rect x="640" y="1228" width="540" height="196" rx="10" fill="#ffffff" stroke="#c9b8fb" stroke-width="1.4"/>
+  <text x="664" y="1258" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="13" font-weight="700" fill="#7c3aed" text-anchor="start">④ 加权求和与多头拼接</text>
+  <text x="664" y="1278" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="11.5" fill="#475569" text-anchor="start">用权重对 V 做加权平均；h 个头拼接后投影回 d_model</text>
+    <g transform="translate(779.27,1320.00) scale(1.0000)"><text x="0.00" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="14" font-style="italic" fill="#0f172a">head</text><text x="27.46" y="3.36" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="8.82" font-style="italic" fill="#0f172a">i</text><text x="34.76" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="15" fill="#0f172a">=</text><text x="48.16" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="15" font-style="italic" fill="#0f172a">A</text><text x="60.31" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="15" font-style="italic" fill="#0f172a">V</text></g>
+    <g transform="translate(792.17,1370.00) scale(1.0000)"><text x="0.00" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="14" fill="#0f172a">MultiHead</text><text x="63.62" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="14" fill="#0f172a">=</text><text x="75.46" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="14" fill="#0f172a">Concat</text><path d="M118.72,-11.20 C115.59,-7.05 115.59,0.61 118.72,4.76" fill="none" stroke="#0f172a" stroke-width="1.4"/><path d="M210.02,-11.20 C213.15,-7.05 213.15,0.61 210.02,4.76" fill="none" stroke="#0f172a" stroke-width="1.4"/><text x="119.42" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="13" font-style="italic" fill="#0f172a">head</text><text x="144.94" y="3.12" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="8.19" font-style="italic" fill="#0f172a">1</text><text x="149.62" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="13" fill="#0f172a">,</text><text x="157.87" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="13" fill="#0f172a">…</text><text x="171.87" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="13" fill="#0f172a">,</text><text x="180.12" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="13" font-style="italic" fill="#0f172a">head</text><text x="205.64" y="3.12" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="8.19" font-style="italic" fill="#0f172a">h</text><text x="217.66" y="0.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="14" font-style="italic" fill="#0f172a">W</text><text x="229.98" y="-7.00" font-family="'Times New Roman','Cambria Math','Segoe UI Symbol',serif" font-size="10" font-style="italic" fill="#0f172a">O</text></g>
+  <text x="664" y="1398" font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif" font-size="10.6" fill="#64748b" text-anchor="start">A V 把「看谁」变成「取什么」：新向量是原句 V 的加权平均。</text>
+</svg>

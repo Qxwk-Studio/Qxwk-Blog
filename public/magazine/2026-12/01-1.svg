@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560"
+     font-family="'Segoe UI','Microsoft YaHei','PingFang SC',sans-serif">
+
+  <defs>
+    <!-- 异或门 XOR -->
+    <g id="gXOR">
+      <path d="M0,0 Q38,0 55,25 Q38,50 0,50 Q12,25 0,0 Z" fill="#eef2ff" stroke="#1e293b" stroke-width="2"/>
+      <path d="M-9,0 Q3,25 -9,50" fill="none" stroke="#1e293b" stroke-width="2"/>
+    </g>
+    <!-- 与门 AND -->
+    <g id="gAND">
+      <path d="M0,0 H30 A25,25 0 0,1 30,50 H0 Z" fill="#eef2ff" stroke="#1e293b" stroke-width="2"/>
+    </g>
+    <!-- 或门 OR -->
+    <g id="gOR">
+      <path d="M0,0 Q38,0 55,25 Q38,50 0,50 Q16,25 0,0 Z" fill="#eef2ff" stroke="#1e293b" stroke-width="2"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="560" fill="#ffffff"/>
+
+  <!-- 标题 -->
+  <text x="45" y="52" font-size="22" font-weight="700" fill="#0f172a">全加器（Full Adder）原理示意图</text>
+  <text x="45" y="78" font-size="13" fill="#64748b">2 个异或门（XOR）+ 2 个与门（AND）+ 1 个或门（OR）</text>
+
+  <!-- ================= 逻辑门 ================= -->
+  <use href="#gXOR" transform="translate(210,110)"/>
+  <use href="#gXOR" transform="translate(430,110)"/>
+  <use href="#gAND" transform="translate(430,220)"/>
+  <use href="#gAND" transform="translate(210,310)"/>
+  <use href="#gOR"  transform="translate(650,265)"/>
+
+  <!-- 门名称 -->
+  <text x="237" y="178" font-size="13" text-anchor="middle" fill="#475569">XOR 1</text>
+  <text x="457" y="178" font-size="13" text-anchor="middle" fill="#475569">XOR 2</text>
+  <text x="457" y="288" font-size="13" text-anchor="middle" fill="#475569">AND 1</text>
+  <text x="237" y="378" font-size="13" text-anchor="middle" fill="#475569">AND 2</text>
+  <text x="677" y="333" font-size="13" text-anchor="middle" fill="#475569">OR</text>
+
+  <!-- ================= 导线 ================= -->
+  <g fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round">
+
+    <!-- A：先入 XOR1 上脚，再分路给 AND2 上脚 -->
+    <path d="M45,123 H202"/>
+    <path d="M140,123 V141 Q148,147 140,153 V323 H210"/>
+
+    <!-- B：先入 XOR1 下脚，再从左外侧下引到 AND2 下脚 -->
+    <path d="M45,147 H202"/>
+    <path d="M95,147 V347 H210"/>
+
+    <!-- X1 = A⊕B：分送 XOR2 上脚与 AND1 上脚 -->
+    <path d="M265,135 H400"/>
+    <path d="M400,123 V233"/>
+    <path d="M400,123 H421"/>
+    <path d="M400,233 H430"/>
+
+    <!-- Cin：下路进入，分送 XOR2 下脚与 AND1 下脚 -->
+    <path d="M45,257 H340"/>
+    <path d="M340,257 V147"/>
+    <path d="M340,147 H421"/>
+    <path d="M380,147 V257 H430"/>
+
+    <!-- Sum 输出 -->
+    <path d="M485,135 H880"/>
+
+    <!-- T1 = (A⊕B)·Cin -->
+    <path d="M485,245 H560"/>
+    <path d="M560,245 V278 H650"/>
+
+    <!-- T2 = A·B -->
+    <path d="M265,335 H600"/>
+    <path d="M600,335 V302 H650"/>
+
+    <!-- Cout -->
+    <path d="M705,290 H880"/>
+  </g>
+
+  <!-- 连接点 -->
+  <g fill="#1d4ed8">
+    <circle cx="140" cy="123" r="3.6"/>
+    <circle cx="95"  cy="147" r="3.6"/>
+    <circle cx="400" cy="135" r="3.6"/>
+    <circle cx="380" cy="147" r="3.6"/>
+  </g>
+
+  <!-- ================= 输入 / 输出标注 ================= -->
+  <g font-size="16" font-weight="700" fill="#0f172a">
+    <text x="38" y="129" text-anchor="end">A</text>
+    <text x="38" y="153" text-anchor="end">B</text>
+    <text x="38" y="263" text-anchor="end">Cin</text>
+    <text x="886" y="141">S（Sum）</text>
+    <text x="886" y="296">Cout</text>
+  </g>
+
+  <!-- 中间信号标注 -->
+  <g font-size="11" fill="#64748b">
+    <text x="515" y="233">T1</text>
+    <text x="300" y="325">T2</text>
+  </g>
+
+  <!-- ================= 逻辑表达式 ================= -->
+  <g fill="#0f172a">
+    <text x="210" y="452" font-size="15">Sum = A ⊕ B ⊕ Cin</text>
+    <text x="210" y="486" font-size="15">Cout = A · B + (A ⊕ B) · Cin</text>
+  </g>
+
+  <text x="210" y="528" font-size="12" fill="#94a3b8">圆点表示导线相连；无圆点的交叉表示不连接。</text>
+</svg>
